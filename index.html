@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persebaran Guru, Siswa dan Sekolah di Kabupaten Jepara</title>
+<meta name="description" content="WebGIS persebaran jumlah guru, siswa, dan sekolah di 16 kecamatan Kabupaten Jepara tahun 2025.">
+<meta name="keywords" content="SIG, WebGIS, Jepara, sekolah dasar, peserta didik, GTK, sinkronisasi data">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#beranda">
+      <i><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></i>
+      <span>PendidikanJepara<small>Studi Kasus Sistem Informasi Geografis | Kab. Jepara, Jawa Tengah</small></span>
+    </a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <nav id="nav"><ul>
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#latar">Latar Belakang</a></li>
+      <li><a href="#peta">Peta</a></li>
+      <li><a href="#hasil">Hasil</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#referensi">Referensi</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+<div class="hero" id="beranda">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">WebGIS · Data Tahun 2025</span>
+      <h1>Persebaran Jumlah Guru, Siswa &amp; Sekolah di <em>Kabupaten Jepara</em></h1>
+      <p class="lead">Peta tematik jumlah sekolah, siswa, dan guru (GTK) di 16 kecamatan Kabupaten Jepara berdasarkan data Dapodik yang tersinkronisasi 100%, lengkap dengan rasio siswa per guru.</p>
+      <div class="pick">
+        <select id="heroSel" aria-label="Pilih kecamatan"><option value="">Pilih kecamatan...</option></select>
+        <button class="btn primary" id="heroGo">Lihat di Peta</button>
+        <a class="btn ghost" href="#peta">Buka Peta</a>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Klasifikasi Natural Breaks (Jenks)</h3>
+      <p style="margin-top:4px">Setiap layer dibagi menjadi tiga kelas: rendah, sedang, dan tinggi.</p>
+      <div class="p3"><span style="background:#73b3d8">Rendah</span><span style="background:#2879b9">Sedang</span><span style="background:#08306b">Tinggi</span></div>
+      <div class="kv">
+        <div><span>Sekolah terbanyak</span><b>Mayong &amp; Welahan (45)</b></div>
+        <div><span>Siswa terbanyak</span><b>Jepara (8.197)</b></div>
+        <div><span>Guru terbanyak</span><b>Jepara (520)</b></div>
+        <div><span>Rata-rata siswa/guru</span><b>13,8</b></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>16</b><span>Kecamatan dipetakan</span></div>
+  <div class="stat"><b>571</b><span>Sekolah</span></div>
+  <div class="stat"><b>79.500</b><span>Siswa</span></div>
+  <div class="stat"><b>5.750</b><span>Guru &amp; tenaga kependidikan</span></div>
+</div></div>
+
+<section id="latar">
+  <div class="wrap">
+    <span class="kicker">Latar Belakang</span>
+    <h2>Ketimpangan beban guru antarkecamatan</h2>
+    <div class="two">
+      <div>
+        <p>Kabupaten Jepara terletak di pesisir utara Provinsi Jawa Tengah dan dikenal luas sebagai sentra ukir kayu. Wilayahnya terdiri atas 16 kecamatan, termasuk Kecamatan Karimunjawa yang berupa kepulauan terpisah dari daratan utama. Berdasarkan data tahun 2025, Jepara memiliki <b>571 sekolah</b> dengan <b>79.500 siswa</b> dan <b>5.750 guru dan tenaga kependidikan</b> (GTK; selanjutnya disebut guru). Sebaran layanan pendidikan di wilayah yang memanjang dari pesisir sampai kepulauan ini sulit dipahami hanya dari tabel angka.</p>
+        <p>Permasalahan yang diangkat adalah ketimpangan beban GTK antarkecamatan. Secara agregat, satu GTK melayani rata-rata 13,8 siswa, namun rasio ini sangat bervariasi: terendah di Donorojo (8,4) dan Keling (8,6), tertinggi di Pecangaan (16,5), Tahunan (15,9), serta Jepara dan Kalinyamatan (masing-masing 15,8). Beban per sekolah juga timpang: rata-rata siswa per sekolah hanya 77 di Donorojo, tetapi 205 di Kecamatan Jepara. Artinya sebagian wilayah memiliki sekolah kecil dengan GTK relatif banyak, sementara wilayah lain melayani siswa jauh lebih banyak per GTK.</p>
+        <p>Temuan di daerah lain menunjukkan bahwa kondisi layanan pendidikan dasar perlu dibaca per wilayah. Di Kota Lhokseumawe, rasio guru dan siswa SD secara umum tergolong memadai, tetapi sebaran guru yang tidak merata membuat sebagian sekolah kekurangan guru<sup><a href="#referensi">[1]</a></sup>. Di tiga kecamatan Kabupaten Mojokerto, sebaran bangunan SD negeri tergolong merata, tetapi sebaran jumlah guru dan siswa belum merata<sup><a href="#referensi">[2]</a></sup>. Karena itu rata-rata kabupaten tidak cukup menjadi dasar kebijakan; pemerintah daerah memerlukan gambaran per wilayah untuk menentukan prioritas penataan dan redistribusi GTK.</p>
+        <p>Urgensi penyelesaian dengan SIG terletak pada sifat masalahnya yang berbasis lokasi. Pertanyaan seperti "kecamatan mana yang bebannya tinggi, dan apakah kecamatan bertetangga memiliki pola serupa" paling jelas dijawab dengan peta tematik. SIG memungkinkan data tabular Dapodik diintegrasikan dengan peta dasar wilayah sehingga menjadi peta yang informatif untuk perencanaan dan pengambilan keputusan<sup><a href="#referensi">[3]</a></sup>, lalu diklasifikasikan dan divisualisasikan dalam peta choropleth sehingga pola ruang dapat dibaca langsung. Seluruh 571 sekolah pada data ini telah tersinkronisasi (100%), sehingga data cukup lengkap untuk dianalisis spasial.</p>
+      </div>
+      <div class="card">
+        <div class="ic">i</div>
+        <h3>Lokasi studi</h3>
+        <p>Kabupaten Jepara, Provinsi Jawa Tengah. 16 kecamatan, termasuk Karimunjawa yang berupa kepulauan terpisah dari daratan utama. Lihat lokasinya pada <a href="#peta">peta interaktif</a>.</p>
+        <p style="margin-top:12px"><b>Indikator utama:</b> rata-rata 13,8 siswa per guru, dengan rentang 8,4 (Donorojo) sampai 16,5 (Pecangaan).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Penelitian Terdahulu</span>
+    <h2>Research gap &amp; kebaruan</h2>
+    <p class="sub">SIG telah banyak dipakai di bidang pendidikan, namun belum membandingkan guru, siswa, dan sekolah di seluruh kecamatan dalam satu kabupaten.</p>
+    <div class="grid4">
+      <div class="card"><div class="ic">[3]</div><h3>Tallo, Makassar</h3><p>Pemetaan lokasi sekolah di Kecamatan Tallo.</p></div>
+      <div class="card"><div class="ic">[4]</div><h3>Rengat Barat</h3><p>Pola sebaran dan jangkauan layanan; 75,55% wilayah pemukiman telah terlayani SD/MI.</p></div>
+      <div class="card"><div class="ic">[5]</div><h3>Timor Tengah Utara</h3><p>Pemetaan SD berbasis web yang memuat informasi sekolah, guru, dan peta persebaran.</p></div>
+      <div class="card"><div class="ic">[2]</div><h3>Mojokerto</h3><p>Pola sebaran bangunan SD negeri dengan metode tetangga terdekat di tiga kecamatan.</p></div>
+    </div>
+    <div class="note" style="margin-top:22px"><b>Research gap.</b> Studi-studi tersebut berfokus pada lokasi, pola sebaran, atau jangkauan layanan sekolah, umumnya pada satu kecamatan atau satu jenjang, dan belum membandingkan jumlah guru, siswa, dan sekolah beserta rasio beban layanannya pada seluruh kecamatan dalam satu kabupaten. Untuk Kabupaten Jepara, dalam penelusuran terbatas penulis (terbitan 2023 ke atas), belum ditemukan penelitian serupa.</div>
+    <h3 style="margin:34px 0 14px">Kebaruan project</h3>
+    <div class="grid3">
+      <div class="card"><div class="ic">01</div><h3>Data resmi Dapodik</h3><p>Seluruh sekolah berstatus tersinkronisasi penuh (100%).</p></div>
+      <div class="card"><div class="ic">02</div><h3>Seluruh 16 kecamatan</h3><p>Termasuk Karimunjawa, sehingga perbedaan wilayah daratan dan kepulauan ikut terlihat.</p></div>
+      <div class="card"><div class="ic">03</div><h3>Indikator rasio</h3><p>Rasio PD/GTK dan PD/sekolah diklasifikasikan menjadi kelas rendah, sedang, dan tinggi untuk dipetakan.</p></div>
+    </div>
+    <p class="sub" style="margin-top:22px">Keunggulan SIG dibanding tabel atau grafik biasa adalah kemampuannya menampilkan pola ruang, mengklasifikasikan wilayah, serta memudahkan pembaruan dan pengembangan lanjutan, misalnya overlay dengan data penduduk usia sekolah atau jarak antarsekolah.</p>
+  </div>
+</section>
+
+<section id="peta">
+  <div class="wrap">
+    <span class="kicker">Peta Interaktif</span>
+    <h2>Peta Tematik Kabupaten Jepara</h2>
+    <p class="sub">Pilih layer, klik kecamatan untuk melihat detail, dan gunakan pengatur lapisan di pojok kanan atas untuk mengganti peta dasar.</p>
+    <div class="mapbox">
+      <div class="side">
+        <h4>Layer</h4>
+        <div class="seg" id="seg"></div>
+        <h4>Kecamatan terpilih</h4>
+        <div class="info" id="sel">Klik sebuah kecamatan pada peta.</div>
+        <button class="btn dark" id="reset">Atur ulang tampilan</button>
+        <button class="btn" id="kj" style="background:#e4f1f6;color:var(--brand)">Zoom ke Karimunjawa</button>
+      </div>
+      <div id="map" role="application" aria-label="Peta Kabupaten Jepara"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="hasil">
+  <div class="wrap">
+    <span class="kicker">Hasil Digitasi</span>
+    <h2>Tiga Layer Tematik &amp; Rasio</h2>
+    <p class="sub">Layer batas kecamatan di-join dengan data progres Kabupaten Jepara melalui nama kecamatan, lalu diberi simbologi Graduated dengan metode Natural Breaks (Jenks) tiga kelas.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="res">
+      <div>
+        <table class="cls" id="clsT"><thead><tr><th>Kelas</th><th>Rentang</th><th>Kecamatan</th></tr></thead><tbody></tbody></table>
+        <div class="txt"><p id="narr"></p></div>
+      </div>
+      <div class="cbox"><h3 id="cTitle"></h3><p>Diurutkan dari yang terbesar, warna menurut kelas.</p><canvas id="cBar"></canvas></div>
+    </div>
+    <div class="note" style="margin-top:24px"><b>Perbandingan ketiga layer.</b> Kecamatan Jepara dan Mayong berkelas tinggi pada siswa dan guru, sedangkan Karimunjawa berkelas rendah pada ketiganya. Indikator rasio membantu membaca perbedaannya: rata-rata kabupaten 13,8 siswa per guru, terendah di Donorojo (8,4) dan Keling (8,6), tertinggi di Pecangaan (16,5), Tahunan (15,9), serta Jepara dan Kalinyamatan (15,8). Interpretasi ini deskriptif; penyebab perbedaan (sebaran penduduk usia sekolah, kondisi geografis kepulauan, status kepegawaian) tidak tersedia dalam data.</div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <span class="kicker">Data</span>
+    <h2>Data Spasial dan Non Spasial</h2>
+    <div class="tablewrap" style="margin-bottom:18px"><table class="dtl">
+      <thead><tr><th>Data</th><th>Jenis</th><th>Isi / atribut</th><th>Sumber</th></tr></thead>
+      <tbody>
+        <tr><td>Batas administrasi kecamatan Kab. Jepara</td><td>Spasial (poligon)</td><td>Geometri 16 kecamatan; layer dasar dan target join dengan kolom nama kecamatan</td><td><a href="https://www.lapakgis.com/2022/01/shapefile-batas-kecamatan-indonesia-terbaru.html" target="_blank" rel="noopener">LapakGIS</a></td></tr>
+        <tr><td>progres-Kab Jepara.csv</td><td>Non-spasial (tabel)</td><td>16 baris: No., Kecamatan, Jumlah Sekolah, Jumlah PD, Jumlah GTK, Sudah/Belum Sinkronisasi, Persentase (%)</td><td><a href="https://dapo.kemendikdasmen.go.id/" target="_blank" rel="noopener">Dapodik</a></td></tr>
+        <tr><td>Tiga layer QGIS: Sekolah, Siswa, Guru</td><td>Spasial + atribut (hasil join)</td><td>Layer batas kecamatan yang di-join dengan CSV; ditampilkan berdasarkan Jumlah Sekolah, Jumlah PD (siswa), dan Jumlah GTK (guru)</td><td>Hasil olahan sendiri di QGIS</td></tr>
+        <tr><td>Indikator turunan</td><td>Non-spasial (hitungan)</td><td>PD per GTK, PD per sekolah, GTK per sekolah</td><td>Hasil olahan sendiri</td></tr>
+      </tbody></table></div>
+    <div class="grid3" style="margin-bottom:40px">
+      <div class="card"><h3>Atribut utama</h3><p>Jumlah Sekolah, Jumlah PD, dan Jumlah GTK per kecamatan. Kolom Sudah Sinkronisasi, Belum Sinkronisasi, dan Persentase menunjukkan kelengkapan sinkronisasi data sekolah.</p></div>
+      <div class="card"><h3>Validasi data</h3><p>Tidak ada nilai kosong. Seluruh 571 sekolah di 16 kecamatan berstatus sudah sinkronisasi (0 belum, 100%), sehingga data layak dipakai.</p></div>
+      <div class="card"><h3>Catatan</h3><p>GTK mencakup tenaga kependidikan selain guru, sehingga rasio PD per GTK dibaca sebagai indikator beban layanan, bukan rasio murid-guru murni.</p></div>
+    </div>
+    <h2 style="font-size:1.5rem">Jumlah Sekolah, Siswa, dan Guru per Kecamatan</h2>
+    <p class="sub" style="margin-bottom:16px">Klik judul kolom untuk mengurutkan.</p>
+    <div class="tools"><input id="q" type="search" placeholder="Cari kecamatan..." aria-label="Cari kecamatan"><button class="btn dark" id="csv">Unduh CSV</button></div>
+    <div class="tablewrap">
+      <table class="data" id="tbl">
+        <thead><tr><th data-k="kec">Kecamatan</th><th data-k="sekolah">Sekolah</th><th data-k="pd">Siswa</th><th data-k="gtk">Guru (GTK)</th><th data-k="rasio">Siswa/Guru</th><th data-k="persen">Sinkronisasi</th></tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+    </div>
+    <p class="src"><b>Sumber:</b> Dapodik (dapo.kemendikdasmen.go.id), batas wilayah LapakGIS, diolah di QGIS. Peta dasar: OpenStreetMap.</p>
+  </div>
+</section>
+
+<section class="alt" id="referensi">
+  <div class="wrap">
+    <span class="kicker">Referensi</span>
+    <h2>Daftar Pustaka</h2>
+    <ol class="refs" style="margin-top:24px">
+      <li>Nurmayuli, N., Lailatussaadah, L., &amp; Mustika, C. R. (2024). Analisis Pemetaan Penempatan Guru Sekolah Dasar Se-Kota Lhokseumawe. <i>Jurnal Obsesi: Jurnal Pendidikan Anak Usia Dini, 8</i>(2), 313-326. <a href="https://doi.org/10.31004/obsesi.v8i2.5298" target="_blank" rel="noopener">https://doi.org/10.31004/obsesi.v8i2.5298</a></li>
+      <li>Noviana, K. (2023). Pemetaan Persebaran Bangunan Sekolah Dasar Negeri (SDN) Berbasis Sistem Informasi Geografis di Tiga Kecamatan Kabupaten Mojokerto. <i>Jurnal Vokasi Teknik Sipil, 1</i>(2), 64-73. <a href="https://doi.org/10.26740/viteks.v1i2.55268" target="_blank" rel="noopener">https://doi.org/10.26740/viteks.v1i2.55268</a></li>
+      <li>Ary, A. B., Faldy, M. R. P., &amp; Fauzan, M. F. A. (2024). Sistem Informasi Geografis Pemetaan Sekolah di Tallo Makassar. <i>Inventor: Jurnal Inovasi dan Tren Pendidikan Teknologi Informasi, 2</i>(3), 111-115. <a href="https://doi.org/10.37630/inventor.v2i3.1797" target="_blank" rel="noopener">https://doi.org/10.37630/inventor.v2i3.1797</a></li>
+      <li>Ghani, S. A., &amp; Rahmi, L. (2024). Pemetaan Sebaran dan Analisis Jangkauan Pelayanan Fasilitas Pendidikan Menggunakan GIS di Kecamatan Rengat Barat. <i>Jurnal Pendidikan Tambusai, 8</i>(2), 19371-19382. <a href="https://doi.org/10.31004/jptam.v8i2.15238" target="_blank" rel="noopener">https://doi.org/10.31004/jptam.v8i2.15238</a></li>
+      <li>Botha, Y., P.K., Y., &amp; Risald, R. (2023). Sistem Informasi Geografis Pemetaan Sekolah Dasar di Kabupaten Timor Tengah Utara Berbasis Web. <i>Prosiding Seminar Riset Mahasiswa, 1</i>(1), 288-295. <a href="https://jurnal.unissula.ac.id/index.php/serima/article/view/30667" target="_blank" rel="noopener">https://jurnal.unissula.ac.id/index.php/serima/article/view/30667</a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="cta">
+      <span class="eyebrow">Kontak</span>
+      <h2>Kirim Masukan</h2>
+      <div class="idc">
+        <div><span>Nama</span><b>Muhammad Josi Pratama</b></div>
+        <div><span>NIM</span><b>24670056</b></div>
+        <div><span>Kelas</span><b>Informatika / V / B</b></div>
+        <div><span>Instansi</span><b>Universitas PGRI Semarang</b></div>
+      </div>
+      <p>Punya saran atau menemukan data yang perlu diperbaiki? Kirimkan pesan melalui email.</p>
+      <a class="btn primary" href="mailto:email@contoh.ac.id?subject=Masukan%20WebGIS%20Pendidikan%20Jepara">Kirim Pesan</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>PendidikanJepara</h4><p>Laporan progress project UTS Sistem Informasi Geografis (Gasal 2026/2027). Persebaran jumlah guru, siswa, dan sekolah di Kabupaten Jepara tahun 2025.</p></div>
+      <div><h4>Navigasi</h4><ul><li><a href="#latar">Latar Belakang</a></li><li><a href="#peta">Peta Interaktif</a></li><li><a href="#hasil">Hasil Digitasi</a></li><li><a href="#data">Tabel Data</a></li><li><a href="#referensi">Referensi</a></li></ul></div>
+      <div><h4>Sumber Data</h4><ul><li><a href="https://dapo.kemendikdasmen.go.id/" target="_blank" rel="noopener">Dapodik</a></li><li><a href="https://www.lapakgis.com/2022/01/shapefile-batas-kecamatan-indonesia-terbaru.html" target="_blank" rel="noopener">LapakGIS (batas kecamatan)</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul></div>
+    </div>
+    <div class="bar"><span>© 2026 Muhammad Josi Pratama · Tugas SIG</span><a href="#beranda">Kembali ke atas</a></div>
+  </div>
+</footer>
+<a class="totop" id="totop" href="#beranda" aria-label="Kembali ke atas">↑</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
